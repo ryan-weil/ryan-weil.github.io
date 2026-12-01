@@ -34,11 +34,11 @@ const { posts } = Astro.props;
                 <FormattedDate date={post.data.pubDate} />
               </span>
               {post.data.externalUrl ? (
-                <span class="external mono">
+                <span class="end external mono">
                   Published on {post.data.publisher ?? new URL(post.data.externalUrl).hostname} <Icon name="external" />
                 </span>
               ) : (
-                <span class="mono">{readingTime(post.body)}</span>
+                <span class="end mono">{readingTime(post.body)}</span>
               )}
             </span>
           </span>
@@ -114,6 +114,11 @@ const { posts } = Astro.props;
     margin-top: 0.2rem;
     font-size: 0.75rem;
     color: var(--text-muted);
+  }
+
+  /* Read time (or where it was published) sits at the right end of the line. */
+  .end {
+    margin-left: auto;
   }
 
   .external {
