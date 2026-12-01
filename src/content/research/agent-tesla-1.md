@@ -3,6 +3,7 @@ title: "Agent Tesla Analysis [Part 1: Unpacking]"
 description: "Unpacking an Agent Tesla sample protected by a widely used .NET crypter, stage by stage, down to the final payload."
 pubDate: 2024-02-27T16:46:24+02:00
 tags: [malware]
+image: ../../assets/research/agent-tesla.webp
 ---
 
 ## Introduction
