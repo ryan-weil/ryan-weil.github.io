@@ -1,0 +1,73 @@
+---
+import { SOCIALS, type SocialIcon } from '../site';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** `icons` shows compact icon buttons, `buttons` shows labelled ones. */
+  variant?: 'icons' | 'buttons';
+  /** Links to leave out here, by icon name. */
+  exclude?: SocialIcon[];
+}
+
+const { variant = 'icons', exclude = [] } = Astro.props;
+const links = SOCIALS.filter((social) => !exclude.includes(social.icon));
+---
+
+<ul class:list={['socials', variant]}>
+  {
+    links.map((social) => {
+      const external = social.href.startsWith('http');
+      return (
+        <li>
+          <a
+            href={social.href}
+            class={variant === 'buttons' ? 'button' : 'icon-link'}
+            aria-label={variant === 'icons' ? social.label : undefined}
+            title={variant === 'icons' ? social.label : undefined}
+            target={external ? '_blank' : undefined}
+            rel={external ? 'me noopener' : undefined}
+          >
+            <Icon name={social.icon} />
+            {variant === 'buttons' && <span>{social.label}</span>}
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<style>
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .socials.icons {
+    gap: 0.15rem;
+  }
+
+  .socials.buttons {
+    gap: 0.6rem;
+  }
+
+  .icon-link {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  .icon-link:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+</style>

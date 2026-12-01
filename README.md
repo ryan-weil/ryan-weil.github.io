@@ -1,56 +1,71 @@
-# Chirpy Starter
+# ryan-weil.github.io
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+My personal site: security research writeups and the tools I build. Built with
+[Astro](https://astro.build) and deployed to GitHub Pages.
 
-When installing the [**Chirpy**][chirpy] theme through [RubyGems.org][gem], Jekyll can only read files in the folders
-`_data`, `_layouts`, `_includes`, `_sass` and `assets`, as well as a small part of options of the `_config.yml` file
-from the theme's gem. If you have ever installed this theme gem, you can use the command
-`bundle info --path jekyll-theme-chirpy` to locate these files.
+## Run locally
 
-The Jekyll team claims that this is to leave the ball in the user’s court, but this also results in users not being
-able to enjoy the out-of-the-box experience when using feature-rich themes.
+Requires Node.js 22.23 or newer.
 
-To fully use all the features of **Chirpy**, you need to copy the other critical files from the theme's gem to your
-Jekyll site. The following is a list of targets:
-
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+```sh
+npm install
+npm run dev
 ```
 
-To save you time, and also in case you lose some files while copying, we extract those files/configurations of the
-latest version of the **Chirpy** theme and the [CD][CD] workflow to here, so that you can start writing in minutes.
+Open **http://localhost:4321/**. Other commands:
 
-## Prerequisites
+| Command           | What it does                                      |
+| ----------------- | ------------------------------------------------- |
+| `npm run build`   | Builds the production site into `dist/`           |
+| `npm run preview` | Serves the built site locally                     |
+| `npm run check`   | Type-checks the Astro and TypeScript source       |
 
-Follow the instructions in the [Jekyll Docs](https://jekyllrb.com/docs/installation/) to complete the installation of
-the basic environment. [Git](https://git-scm.com/) also needs to be installed.
+## Writing a research post
 
-## Installation
+Add a Markdown file to `src/content/research/`. The file name becomes the URL,
+so `my-post.md` is published at `/research/my-post/`.
 
-Sign in to GitHub and [**use this template**][use-template] to generate a brand new repository and name it
-`USERNAME.github.io`, where `USERNAME` represents your GitHub username.
+```md
+---
+title: "Post title"
+description: "One sentence shown in lists, link previews and the RSS feed."
+pubDate: 2026-01-31T12:00:00Z
+tags: [malware]
+draft: true # optional: visible in `npm run dev`, left out of the published site
+---
 
-Then clone it to your local machine and run:
+## Introduction
 
-```console
-$ bundle
+...
 ```
 
-## Usage
+Put images in `public/images/<post>/` and reference them with an absolute path.
+An italic line directly under an image becomes its caption:
 
-Please see the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy#documentation).
+```md
+![Decompiled entry point](/images/my-post/entry.png)
+_Figure 1_
+```
 
-## License
+## Adding a tool
 
-This work is published under [MIT][mit] License.
+Tools are listed in `src/data/tools.ts`. Each entry gets a card on `/tools/` and
+a page at `/tools/<slug>/` that embeds the tool from its `appUrl`. The graph
+viewer lives in its own repository,
+[rGraphViewer](https://github.com/ryan-weil/rGraphViewer), which deploys to
+`/rGraphViewer/` on this same domain.
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[use-template]: https://github.com/cotes2020/chirpy-starter/generate
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+## Project layout
+
+- `src/site.ts`: site title, bio, navigation and social links.
+- `src/content/research/`: research posts.
+- `src/data/tools.ts`: the tools list.
+- `src/pages/`: one file per route (home, research, tools, RSS feed, 404).
+- `src/layouts/`, `src/components/`, `src/styles/`: shared page shell and styling.
+- `astro.config.mjs`: site config, including redirects from the old Jekyll URLs.
+- `public/`: files served as-is (post images, favicons).
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and
+publishes it to GitHub Pages.

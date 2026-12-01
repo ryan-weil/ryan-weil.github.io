@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import type { Tool } from '../data/tools';
+import Icon from './Icon.astro';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+---
+
+<a href={`/tools/${tool.slug}/`} class="tool-card">
+  {
+    tool.preview && (
+      <div class="preview">
+        <Image src={tool.preview} alt="" widths={[480, 800]} sizes="(max-width: 48rem) 100vw, 30rem" />
+      </div>
+    )
+  }
+  <div class="body">
+    <h3>{tool.name}</h3>
+    <p class="tagline">{tool.tagline}</p>
+    <p class="description">{tool.description}</p>
+    <div class="foot">
+      <span class="tags">
+        {tool.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </span>
+      <span class="open">Open tool <Icon name="arrow" /></span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: inherit;
+    transition:
+      border-color 0.15s,
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+
+  .tool-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  .preview {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: #0c0f16;
+  }
+
+  .preview :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.25rem 1.35rem 1.2rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  .tagline {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  .description {
+    margin-top: 0.3rem;
+    font-size: 0.93rem;
+    color: var(--text-muted);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 550;
+    color: var(--accent);
+  }
+</style>

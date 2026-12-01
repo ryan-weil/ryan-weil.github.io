@@ -1,0 +1,163 @@
+---
+import { NAV, SITE } from '../site';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand">
+      <img src="/favicons/android-chrome-192x192.png" alt="" width="28" height="28" />
+      <span>{SITE.title}</span>
+    </a>
+
+    <nav aria-label="Main">
+      {
+        NAV.map((item) => (
+          <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="actions">
+      <div class="header-socials"><SocialLinks /></div>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme" title="Switch theme">
+        <Icon name="sun" class="sun" />
+        <Icon name="moon" class="moon" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // The embedded graph viewer keeps its own theme preference under this key.
+  // Writing it too keeps the tool in step with the rest of the site.
+  const VIEWER_THEME_KEY = 'rGraphViewer.theme';
+
+  for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+        localStorage.setItem(VIEWER_THEME_KEY, next);
+      } catch {
+        // Storage can be unavailable (private mode); the toggle still works for this page.
+      }
+      document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    height: 3.75rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand:hover {
+    text-decoration: none;
+  }
+
+  .brand img {
+    border-radius: 50%;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    padding: 0.35rem 0.75rem;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    font-weight: 500;
+    transition:
+      color 0.15s,
+      background-color 0.15s;
+  }
+
+  nav a:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav a[aria-current='page'] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-left: auto;
+  }
+
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  /* Show the icon for the theme you would switch to. */
+  .theme-toggle :global(.moon),
+  :global([data-theme='dark']) .theme-toggle :global(.sun) {
+    display: block;
+  }
+
+  .theme-toggle :global(.sun),
+  :global([data-theme='dark']) .theme-toggle :global(.moon) {
+    display: none;
+  }
+
+  @media (max-width: 34rem) {
+    .bar {
+      gap: 0.75rem;
+    }
+
+    .brand span,
+    .header-socials {
+      display: none;
+    }
+  }
+</style>

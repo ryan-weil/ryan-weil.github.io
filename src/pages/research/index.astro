@@ -1,0 +1,41 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getResearchPosts } from '../../lib/research';
+
+const posts = await getResearchPosts();
+const years = [...new Set(posts.map((post) => post.data.pubDate.getUTCFullYear()))];
+---
+
+<BaseLayout title="Research" description="Writeups on malware analysis, deobfuscation and reverse engineering.">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Research</span>
+      <h1>Writeups</h1>
+      <p>Malware analysis, deobfuscation and reverse engineering, written up in detail.</p>
+    </header>
+
+    {
+      years.map((year) => (
+        <section>
+          <h2 class="mono">{year}</h2>
+          <PostList posts={posts.filter((post) => post.data.pubDate.getUTCFullYear() === year)} />
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  section + section {
+    margin-top: 2.5rem;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+</style>

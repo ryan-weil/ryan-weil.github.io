@@ -1,0 +1,109 @@
+---
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import ToolCard from '../components/ToolCard.astro';
+import { TOOLS } from '../data/tools';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getResearchPosts } from '../lib/research';
+import { SITE } from '../site';
+
+const posts = (await getResearchPosts()).slice(0, 4);
+---
+
+<BaseLayout>
+  <div class="container">
+    <section class="hero">
+      <img src={SITE.avatar} alt="" width="104" height="104" class="avatar" />
+      <div>
+        <span class="eyebrow">{SITE.tagline}</span>
+        <h1>{SITE.title}</h1>
+        <p class="bio">{SITE.bio}</p>
+        <SocialLinks variant="buttons" exclude={['rss']} />
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Latest research</h2>
+        <a href="/research/">All research <Icon name="arrow" /></a>
+      </div>
+      <PostList posts={posts} />
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Tools</h2>
+        <a href="/tools/">All tools <Icon name="arrow" /></a>
+      </div>
+      <div class="tool-grid">
+        {TOOLS.map((tool) => <ToolCard tool={tool} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    padding-block: 4.5rem 1.5rem;
+  }
+
+  .avatar {
+    flex: none;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    letter-spacing: -0.03em;
+  }
+
+  .bio {
+    max-width: 38rem;
+    margin-block: 1rem 1.5rem;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+  }
+
+  section + section {
+    margin-top: 3.5rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-head h2 {
+    font-size: 1.3rem;
+  }
+
+  .section-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 30rem));
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 40rem) {
+    .hero {
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-top: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+import Icon from '../../components/Icon.astro';
+import { TOOLS, type Tool } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+---
+
+<BaseLayout title={tool.name} description={tool.description} fullHeight>
+  <div class="tool-bar">
+    <div class="info">
+      <a href="/tools/" class="back mono">&larr; Tools</a>
+      <h1>{tool.name}</h1>
+      <p>{tool.tagline}</p>
+    </div>
+    <div class="links">
+      {
+        tool.repo && (
+          <a href={tool.repo} class="button" target="_blank" rel="noopener">
+            <Icon name="github" /> <span>Source</span>
+          </a>
+        )
+      }
+      <a href={tool.appUrl} class="button primary" target="_blank" rel="noopener">
+        <Icon name="expand" /> <span>Full window</span>
+      </a>
+    </div>
+  </div>
+
+  <iframe src={tool.appUrl} title={tool.name} class="tool-frame" allow="clipboard-write; fullscreen"></iframe>
+</BaseLayout>
+
+<script>
+  // The embedded tool reads its theme when it loads, so reload it after the
+  // site theme changes to keep the two in step.
+  document.addEventListener('themechange', () => {
+    const frame = document.querySelector<HTMLIFrameElement>('.tool-frame');
+    if (frame) frame.src = frame.src;
+  });
+</script>
+
+<style>
+  .tool-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .info {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .back {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .back:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  h1 {
+    font-size: 1.05rem;
+  }
+
+  .info p {
+    overflow: hidden;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    flex: none;
+    gap: 0.5rem;
+  }
+
+  .links .button {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .tool-frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    background: var(--bg);
+  }
+
+  @media (max-width: 44rem) {
+    .info p,
+    .links .button span {
+      display: none;
+    }
+  }
+</style>

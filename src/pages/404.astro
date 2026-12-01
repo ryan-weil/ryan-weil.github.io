@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" noindex>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">404</span>
+      <h1>Page not found</h1>
+      <p>That address does not exist here. It may have moved when the site was rebuilt.</p>
+    </header>
+    <p class="links">
+      <a href="/research/" class="button primary">Browse research</a>
+      <a href="/tools/" class="button">See the tools</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+</style>

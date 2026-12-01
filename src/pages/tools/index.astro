@@ -1,0 +1,27 @@
+---
+import ToolCard from '../../components/ToolCard.astro';
+import { TOOLS } from '../../data/tools';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Tools" description="Tools I have built for reverse engineering and analysis work.">
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Tools</span>
+      <h1>Tools</h1>
+      <p>Things I have built for reverse engineering and analysis work. They run right here in your browser.</p>
+    </header>
+
+    <div class="tool-grid">
+      {TOOLS.map((tool) => <ToolCard tool={tool} />)}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 30rem));
+    gap: 1.25rem;
+  }
+</style>

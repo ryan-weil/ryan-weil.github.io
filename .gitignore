@@ -1,21 +1,22 @@
-# Bundler cache
-.bundle
-vendor
-Gemfile.lock
+# Build output
+dist/
 
-# Jekyll cache
-.jekyll-cache
-_site
+# Generated types
+.astro/
 
-# RubyGems
-*.gem
+# Dependencies
+node_modules/
 
-# NPM dependencies
-node_modules
-package-lock.json
+# Logs
+npm-debug.log*
 
-# IDE configurations
-.idea
+# Environment variables
+.env
+.env.production
 
-# Misc
-assets/js/dist
+# Local preview launcher (machine-specific paths)
+.claude/launch.json
+
+# OS / IDE
+.DS_Store
+.idea/
