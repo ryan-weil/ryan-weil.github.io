@@ -47,6 +47,17 @@ An italic line directly under an image becomes its caption:
 _Figure 1_
 ```
 
+### Giving a post a picture
+
+Save the picture in `src/assets/research/` and point to it from the post's front
+matter, relative to the Markdown file. It shows as a thumbnail on the left of the
+post's entry in the research lists; it does not appear in the article itself.
+Square pictures work best.
+
+```md
+image: ../../assets/research/my-post.png
+```
+
 ### Research published elsewhere
 
 To list a writeup that lives on another site, add a file with only front matter

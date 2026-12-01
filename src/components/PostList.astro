@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { type ResearchPost, postUrl, readingTime } from '../lib/research';
 import FormattedDate from './FormattedDate.astro';
 import Icon from './Icon.astro';
@@ -20,9 +21,7 @@ const { posts } = Astro.props;
           target={post.data.externalUrl ? '_blank' : undefined}
           rel={post.data.externalUrl ? 'noopener' : undefined}
         >
-          <span class="date mono">
-            <FormattedDate date={post.data.pubDate} />
-          </span>
+          {post.data.image && <Image src={post.data.image} alt="" width={192} height={192} class="thumb" />}
           <span class="body">
             <span class="title">{post.data.title}</span>
             <span class="description">{post.data.description}</span>
@@ -31,6 +30,9 @@ const { posts } = Astro.props;
               {post.data.tags.map((tag) => (
                 <span class="tag">{tag}</span>
               ))}
+              <span class="mono">
+                <FormattedDate date={post.data.pubDate} />
+              </span>
               {post.data.externalUrl ? (
                 <span class="external mono">
                   Published on {post.data.publisher ?? new URL(post.data.externalUrl).hostname} <Icon name="external" />
@@ -55,9 +57,9 @@ const { posts } = Astro.props;
   }
 
   .post {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
     padding: 1.4rem 0.75rem;
     margin-inline: -0.75rem;
     border-bottom: 1px solid var(--border);
@@ -70,14 +72,19 @@ const { posts } = Astro.props;
     text-decoration: none;
   }
 
-  .date {
-    padding-top: 0.2rem;
-    font-size: 0.8rem;
-    color: var(--text-muted);
+  /* Optional picture, on the left of the entry. */
+  .thumb {
+    flex: none;
+    width: 6rem;
+    height: 6rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    object-fit: cover;
   }
 
   .body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 0.35rem;
     min-width: 0;
@@ -118,7 +125,12 @@ const { posts } = Astro.props;
 
   @media (max-width: 40rem) {
     .post {
-      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .thumb {
+      width: 4.5rem;
+      height: 4.5rem;
     }
   }
 </style>

@@ -3,6 +3,7 @@ title: "Deobfuscation of Lumma Stealer"
 description: "Developing a Hex-Rays plugin that undoes Lumma Stealer's control flow flattening and opaque predicates at the microcode level."
 pubDate: 2024-12-14T12:00:00Z
 tags: [malware]
+image: ../../assets/research/lumma-stealer.png
 ---
 
 ## Introduction
