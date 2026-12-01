@@ -47,6 +47,23 @@ An italic line directly under an image becomes its caption:
 _Figure 1_
 ```
 
+### Research published elsewhere
+
+To list a writeup that lives on another site, add a file with only front matter
+and an `externalUrl`. It appears in the Research list and the RSS feed and links
+straight to that address, without a page of its own here:
+
+```md
+---
+title: "Post title"
+description: "One sentence summary."
+pubDate: 2025-08-14T12:00:00Z
+tags: [malware]
+externalUrl: "https://example.com/blog/post/"
+publisher: "Example"
+---
+```
+
 ## Adding a tool
 
 Tools are listed in `src/data/tools.ts`. Each entry gets a card on `/tools/` and

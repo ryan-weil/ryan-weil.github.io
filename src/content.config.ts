@@ -12,6 +12,10 @@ const research = defineCollection({
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    // For research published elsewhere: the post is listed here and links
+    // straight to `externalUrl` instead of getting its own page on this site.
+    externalUrl: z.url().optional(),
+    publisher: z.string().optional(),
     // Drafts show up in `npm run dev` but are left out of the published site.
     draft: z.boolean().default(false),
   }),

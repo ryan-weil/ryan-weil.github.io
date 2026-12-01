@@ -1,6 +1,7 @@
 ---
-import { type ResearchPost, readingTime } from '../lib/research';
+import { type ResearchPost, postUrl, readingTime } from '../lib/research';
 import FormattedDate from './FormattedDate.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   posts: ResearchPost[];
@@ -13,7 +14,12 @@ const { posts } = Astro.props;
   {
     posts.map((post) => (
       <li>
-        <a href={`/research/${post.id}/`} class="post">
+        <a
+          href={postUrl(post)}
+          class="post"
+          target={post.data.externalUrl ? '_blank' : undefined}
+          rel={post.data.externalUrl ? 'noopener' : undefined}
+        >
           <span class="date mono">
             <FormattedDate date={post.data.pubDate} />
           </span>
@@ -25,7 +31,13 @@ const { posts } = Astro.props;
               {post.data.tags.map((tag) => (
                 <span class="tag">{tag}</span>
               ))}
-              <span class="mono">{readingTime(post.body)}</span>
+              {post.data.externalUrl ? (
+                <span class="external mono">
+                  Published on {post.data.publisher ?? new URL(post.data.externalUrl).hostname} <Icon name="external" />
+                </span>
+              ) : (
+                <span class="mono">{readingTime(post.body)}</span>
+              )}
             </span>
           </span>
         </a>
@@ -95,6 +107,13 @@ const { posts } = Astro.props;
     margin-top: 0.2rem;
     font-size: 0.75rem;
     color: var(--text-muted);
+  }
+
+  .external {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--accent);
   }
 
   @media (max-width: 40rem) {

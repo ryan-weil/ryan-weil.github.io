@@ -6,7 +6,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { type ResearchPost, getResearchPosts, readingTime } from '../../lib/research';
 
 export async function getStaticPaths() {
-  const posts = await getResearchPosts();
+  // Research published elsewhere links out from the list and has no page here.
+  const posts = (await getResearchPosts()).filter((post) => !post.data.externalUrl);
   return posts.map((post, index) => ({
     params: { slug: post.id },
     // Posts are sorted newest first, so the newer neighbour is the previous index.

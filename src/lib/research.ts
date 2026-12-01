@@ -8,6 +8,11 @@ export async function getResearchPosts(): Promise<ResearchPost[]> {
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
+/** Where a post lives: its own page here, or the site it was published on. */
+export function postUrl(post: ResearchPost): string {
+  return post.data.externalUrl ?? `/research/${post.id}/`;
+}
+
 export function readingTime(markdown: string | undefined): string {
   const words = (markdown ?? '').split(/\s+/).filter(Boolean).length;
   return `${Math.max(1, Math.round(words / 220))} min read`;

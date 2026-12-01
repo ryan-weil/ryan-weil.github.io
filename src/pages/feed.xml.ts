@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getResearchPosts } from '../lib/research';
+import { getResearchPosts, postUrl } from '../lib/research';
 import { SITE } from '../site';
 
 // Served at /feed.xml, the same address as the old site's feed, so existing
@@ -18,7 +18,7 @@ export async function GET(context: APIContext) {
         description: post.data.description,
         pubDate: post.data.pubDate,
         categories: post.data.tags,
-        link: `/research/${post.id}/`,
+        link: postUrl(post),
       })),
   });
 }
