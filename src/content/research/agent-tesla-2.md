@@ -3,7 +3,7 @@ title: "Agent Tesla Analysis [Part 2: Deobfuscation]"
 description: "Writing a de4dot plugin to remove the control flow flattening from the unpacked Agent Tesla payload."
 pubDate: 2024-03-01T16:46:24+02:00
 tags: [malware]
-image: ../../assets/research/agent-tesla.webp
+image: ../../assets/research/agent-tesla-2.webp
 ---
 
 ## Introduction
